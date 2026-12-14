@@ -1,6 +1,6 @@
 # TalentMesh — Workforce Graph & Role Alignment POC
 
-**TalentMesh** is a 100% frontend-only **Knowledge Graph & GraphRAG** staffing proof-of-concept built with **React 18**, **TypeScript**, and **Vite**. It matches open client roles to internal talent using an in-memory property graph, 1–2 hop related-skill traversal, role-based access control, an interactive column skill graph, notifications, and an internal messaging platform.
+**TalentMesh** is a **Knowledge Graph & GraphRAG** staffing proof-of-concept built with **React 18**, **TypeScript**, and **Vite**. It matches open client roles to internal talent using an in-memory property graph, 1–2 hop related-skill traversal, role-based access control, an interactive column skill graph, notifications, and an internal messaging platform.
 
 ---
 
