@@ -11,6 +11,7 @@ import {
   ExactSkillMatch,
   GraphEdge,
   GraphInsights,
+  GraphNodeMeta,
   ProjectNode,
   SkillBridge,
   SkillBridgeStep,
@@ -530,12 +531,12 @@ export class KnowledgeGraphEngine {
     const edgeList: GraphEdge[] = [];
     const edgeSeen = new Set<string>();
 
-    const pushNode = (node: AnyGraphNode | undefined, extra: Partial<AnyGraphNode> = {}) => {
+    const pushNode = (node: AnyGraphNode | undefined, extra: GraphNodeMeta = {}) => {
       if (!node) return;
       if (scope && node.type === "Employee" && !scope.allowedEmployeeIds.has(node.id)) return;
       if (scope && node.type === "Project" && !scope.allowedProjectIds.has(node.id)) return;
       if (!nodeMap.has(node.id)) {
-        nodeMap.set(node.id, { ...node, ...extra });
+        nodeMap.set(node.id, { ...node, ...extra } as AnyGraphNode);
       } else {
         Object.assign(nodeMap.get(node.id)!, extra);
       }

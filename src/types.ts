@@ -157,6 +157,15 @@ export interface DemandNode {
   isCustom?: boolean;
 }
 
+export interface GraphNodeMeta {
+  isRoot?: boolean;
+  isFocused?: boolean;
+  isRequired?: boolean;
+  isAdjacent?: boolean;
+  matchScore?: number;
+  rank?: number;
+}
+
 export type AnyGraphNode = (
   | DomainNode
   | CertificationNode
@@ -164,14 +173,7 @@ export type AnyGraphNode = (
   | ProjectNode
   | EmployeeNode
   | DemandNode
-) & {
-  isRoot?: boolean;
-  isFocused?: boolean;
-  isRequired?: boolean;
-  isAdjacent?: boolean;
-  matchScore?: number;
-  rank?: number;
-};
+) & GraphNodeMeta;
 
 export interface GraphEdge {
   id: string;
